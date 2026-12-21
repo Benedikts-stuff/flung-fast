@@ -1,0 +1,14 @@
+--- a/modeling_flung.py
++++ b/modeling_flung.py
+@@ -391,8 +391,10 @@ class FlungModel(FlungSamplingMixin, FlungPreTrainedModel):
+     def expected_state_from_logits(self, logits: Tensor, temperature: float = 1.0) -> Tensor:
+         probs = F.softmax(logits / temperature, dim=-1)
+         if self.rep_mode == "embedding":
+-            w = self._normalized_embed_weight(probs.dtype)
+-            x = probs @ w.to(probs.dtype)
++            dev = logits.device.type
++            dtype = torch.get_autocast_dtype(dev) if torch.is_autocast_enabled(dev) else probs.dtype
++            w = self._normalized_embed_weight(dtype)
++            x = probs.to(w.dtype) @ w
+             return x if self.embed_scale == 1.0 else x * self.embed_scale
+         return probs if self.onehot_scale == 1.0 else probs * self.onehot_scale

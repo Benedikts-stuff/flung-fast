@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.ruff_cache/
+
+# weights and run outputs
+*.pt
+*.safetensors
+*.bin
+runs/
+checkpoints/
+models/
+*.log
+.DS_Store

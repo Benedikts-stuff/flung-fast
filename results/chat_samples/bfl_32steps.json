@@ -1,0 +1,114 @@
+[
+ {
+  "prompt": "Explain to a ten-year-old why the sky is blue.",
+  "text": "The sky is blue because the air is full of tiny particles called oxygen molecules. When sunlight hits these particles, it bounces off in all directions, but blue light gets scattered more than other colors. That's why the sky looks blue!",
+  "n_tokens": 48,
+  "forwards": 30,
+  "wall_s": 2.0863442740010214
+ },
+ {
+  "prompt": "Write a polite email to my landlord asking to fix a leaking kitchen tap. Keep it under 120 words.",
+  "text": "Dear [Landlord's Name],\n\nI hope you are doing well. I am writing to kindly request the repair of the leaking kitchen tap in my apartment. It is causing inconvenience, and I would greatly appreciate if you could address it promptly.\n\nThank you for your assistance.\n\nBest regards,\n[Your Name]",
+  "n_tokens": 61,
+  "forwards": 32,
+  "wall_s": 1.826955103999353
+ },
+ {
+  "prompt": "Give me five practical tips for preparing for a job interview, as a numbered list.",
+  "text": "1. Research the company and the position to understand their culture, values, and recent projects.\n2. Practice answering common interview questions and rehearse your responses out loud for confidence.\n3. Update your resume and cover letter to highlight the skills and experiences relevant to the job.\n4. Dress professionally and arrive on time to make a positive first impression.\n5. Prepare a list of questions to ask the interviewer to demonstrate your interest in the role and the company.",
+  "n_tokens": 92,
+  "forwards": 32,
+  "wall_s": 1.8278117419977207
+ },
+ {
+  "prompt": "Summarize the causes of the First World War in one paragraph.",
+  "text": "The First World War was caused by a complex web of factors, including alliances, national rivalries, imperialism, militarism, and nationalism, which culminated in the assassination of Archduke Franz Ferdinand of Austria-Hungary in July 1914, sparking a chain reaction that led to a global conflict.",
+  "n_tokens": 64,
+  "forwards": 26,
+  "wall_s": 1.4956004230007238
+ },
+ {
+  "prompt": "Write a short story (about 150 words) about a lighthouse keeper who finds a message in a bottle.",
+  "text": "On a stormy night, the lighthouse keeper stood at the edge of the cliff, watching the waves crash against the rocky shore. He had spent years maintaining the light, ensuring its beacon guided ships through the treacherous waters. As the wind howled against the rocks, he spotted a small glass bottle lying abandoned in the surf. Curious, he picked it up and cracked it open.\n\nInside the bottle was a note written in shaky, faded script. The message read: \"Dear Keeper, I found you today. I've been searching for your light. I've been waiting for you to find my family.\" The keeper's heart sank as he read the words. He had never met this person before, but he felt a deep sense of connection.\n\nDetermined to find the sender, the keeper set out on a journey. He traveled the coast, following fishing boats and old maps. When he finally arrived in a small town, he met a young woman who recognized the note. The woman explained that her family had been lost and had been searching for the lighthouse light, hoping to find their home.\n\nAs they spent the night, the keeper felt a sense of gratitude. The bottle had become a bridge, and they had been able to find their way home. The lighthouse continued to shine, its beacon a reminder that even in the darkest times, there was always hope.",
+  "n_tokens": 279,
+  "forwards": 84,
+  "wall_s": 4.861607074999483
+ },
+ {
+  "prompt": "What are the main differences between TCP and UDP? Answer in a small table and two sentences.",
+  "text": "| Feature | TCP | UDP |\n|--------|-----|-----|\n| Reliability | High | Low |\n| Error Handling | Comprehensive | Minimal |\n| Speed | Moderate | Fast |\n| Complexity | Medium | Low |\n\nTCP offers reliability and comprehensive error handling, while UDP prioritizes speed and simplicity at the cost of reliability and error handling.",
+  "n_tokens": 68,
+  "forwards": 29,
+  "wall_s": 1.6664132670011895
+ },
+ {
+  "prompt": "I have eggs, spinach, feta and bread. Suggest a quick dinner and describe the steps.",
+  "text": "Sure! Here's a quick dinner using eggs, spinach, feta, and bread:\n\nSteps:\n1. Toast a slice of bread until it's golden and crispy.\n2. In a skillet over medium heat, add spinach and cook briefly until wilted.\n3. In the same skillet, scramble eggs until they're runny.\n4. Stir in feta cheese into the scrambled eggs.\n5. Spoon the cooked spinach and egg mixture onto the toasted bread and enjoy.\n\nEnjoy your dinner!",
+  "n_tokens": 99,
+  "forwards": 32,
+  "wall_s": 1.8233373959992605
+ },
+ {
+  "prompt": "Translate into German and then into French: 'The meeting has been moved to Thursday at 3 pm.'",
+  "text": "German: Die Sitzung wurde Donnerstag um 15 Uhr vertragen.\n\nFrench: La réunion a été déérée au jeudi à 15 heures.",
+  "n_tokens": 38,
+  "forwards": 22,
+  "wall_s": 1.2733618589991238
+ },
+ {
+  "prompt": "Explain what overfitting is in machine learning and name three ways to reduce it.",
+  "text": "Overfitting in machine learning occurs when a model learns the training data too well, capturing the noise, outliers, and intricate details of the data. This results in a model that performs well on the training set but poorly on new, unseen data. Here are three ways to reduce overfitting:\n\n1. **Regularization**: This involves adding a term to the loss function that penalizes large coefficients, preventing the model from becoming overly complex and capturing noise in the data. Techniques like L1 and L2 regularization are commonly used.\n\n2. **Data Augmentation**: This involves increasing the diversity and quality of the training data by techniques like random rotations, translations, or adding synthetic data. This helps the model generalize better to new data.\n\n3. **Cross-Validation**: This technique splits the data into training and validation subsets and evaluates the model's performance on multiple subsets. It helps in assessing the model's generalization ability and reducing overfitting by providing a more robust estimate of performance.",
+  "n_tokens": 199,
+  "forwards": 53,
+  "wall_s": 3.071157719998155
+ },
+ {
+  "prompt": "Write a haiku about autumn rain, then explain its imagery in two sentences.",
+  "text": "Leaves whisper in mist\nRain paints the earth gold\nAutumn breathes deep\n\nThe haiku captures the quiet whispers of leaves in mist, while the rain paints the earth in a warm golden hue, and it evokes the deep, breathing feeling of autumn.",
+  "n_tokens": 54,
+  "forwards": 32,
+  "wall_s": 1.820309206003003
+ },
+ {
+  "prompt": "Compare renting and buying a home: give three advantages of each.",
+  "text": "**Renting:**\n1. **Flexibility:** Renting allows you to move easily if your circumstances change without a long-term commitment.\n2. **Lower Initial Cost:** Renting a property typically requires a smaller upfront payment compared to buying a home.\n3. **Maintenance and Repair:** The landlord usually handles maintenance and repairs, reducing the burden and cost for the tenant.\n\n**Buying a Home:**\n1. **Ownership:** Owning a home gives you legal ownership of the property, providing stability and control.\n2. **Customization:** You can personalize your home to suit your needs and preferences.\n3. **Long-Term Investment:** Home values can appreciate over time, making it a potential long-term investment.",
+  "n_tokens": 144,
+  "forwards": 51,
+  "wall_s": 2.957996174998698
+ },
+ {
+  "prompt": "Describe how photosynthesis works, step by step, for a high-school student.",
+  "text": "Sure! Photosynthesis is the process by which plants convert sunlight into chemical energy. Here's a step-by-step explanation of how it works for a high school student:\n\n1. **Light Absorption**: Plants have special structures in their leaves called chloroplasts. Chloroplasts contain a pigment called chlorophyll, which absorbs sunlight.\n\n2. **Water Splitting**: The first input is water molecules. As sunlight absorbed, chlorophyll transfers energy to water molecules. This energy splits water molecules into oxygen (O₂) and electrons.\n\n3. **Electron Transport Chain**: The electrons from the water splitting travel through a series of tubes in the chloroplasts called the electron transport chain.\n\n4. **Energy Generation**: As the electrons move through the chain, they lose energy. This lost energy is used to create important molecules called ATP and NADPH.\n\n5. **Calvin Cycle**: The ATP and NADPH produced earlier in the process help drive a cycle called the Calvin cycle. In this cycle, plants take carbon dioxide (CO₂) from the air.\n\n6. **Glucose Synthesis**: The carbon dioxide combines with water and the energy to form glucose, the plant's main energy source.\n\n7. **Glucose Use**: The produced glucose can be used by the plant for growth and energy, or it can be stored.\n\n8. **Oxygen Release**: As a byproduct of photosynthesis, oxygen is released back into the atmosphere.\n\nIn summary, photosynthesis uses sunlight to turn water and carbon dioxide into glucose and oxygen, providing energy for plants and influencing the air we breathe.",
+  "n_tokens": 323,
+  "forwards": 88,
+  "wall_s": 5.091084675001184
+ },
+ {
+  "prompt": "Rewrite this sentence to sound more formal: 'Hey, can you send me that report asap? Thanks a lot!'",
+  "text": "Could you please send the report as soon as possible? Thank you for your assistance.",
+  "n_tokens": 17,
+  "forwards": 11,
+  "wall_s": 0.66975783000089
+ },
+ {
+  "prompt": "What should I consider when choosing a programming language for a new web backend?",
+  "text": "When choosing a programming language for a new web backend, several factors should be considered to ensure the performance, scalability, and maintainability of your application. Here are key considerations:\n\n1. **Performance and Speed**: \n   - **Speed**: Look for languages known for their high performance, memory efficiency, and low-level operations. Languages like Go, Rust, or C++ are often considered.\n   - **Concurrency and Memory**: Consider the language's capabilities for handling concurrent operations and memory management.\n\n2. **Community and Ecosystem**:\n   - **Framework Ecosystem**: A large community with established frameworks, libraries, and tools can make development easier.\n   - **Documentation and Support**: Good documentation and community support are crucial for troubleshooting and learning.\n\n3. **Scalability**:\n   - **Scalability**: Ensure the language can handle increasing traffic and data.\n   - **Distributed Systems**: Consider how the language supports distributed architectures.\n\n4. **Maintainability and Readability**:\n   - **Readability**: A language that is easy to read and maintain is beneficial for collaboration.\n   - **Code Standards**: Adherence to coding standards and best practices.\n\n5. **Security**:\n   - **Security Features**: Choose languages with built-in security features or strong security models.\n   - **Vulnerability Management**: Support for identifying and managing vulnerabilities.\n\n6. **Integration and Compatibility**:\n   - **Integration**: How well the language can integrate with existing systems and databases.\n   - **APIs and Libraries**: Compatibility with APIs and third-party libraries.\n\n7. **Learning and Licensing**:\n   - **Learning Curve**: Consider the ease of learning the language.\n   - **Licensing**: Evaluate the licensing and costs associated with using the language.\n\n8. **Project Requirements and Goals**:\n   - **Project Alignment**: Ensure the language aligns with your project's goals and requirements.\n\n9. **Long-Term Vision**:\n   - **Futureing**: Consider the language's future development and community support.\n\n10. **Cost Considerations**:\n    - **Cost**: Evaluate the cost of development, licensing, and maintenance.\n\nBy weighing these factors, you can make an informed decision when choosing a programming language for your new web backend.",
+  "n_tokens": 454,
+  "forwards": 112,
+  "wall_s": 6.727753339000628
+ },
+ {
+  "prompt": "Write a product description for a reusable stainless-steel water bottle in about 80 words.",
+  "text": "Introducing our durable stainless-steel water bottle, designed for effortless hydration on the go. Made from high-quality stainless steel, it resists rust and corrosion, ensuring your water stays hot or cold for hours. The double-walled construction prevents leaks, while the ergonomic design fits snugly in your hand. Perfect for workouts, outdoor adventures, or daily use, this bottle reduces plastic waste and supports a sustainable lifestyle. Stay hydrated, stay stylish, and make the difference.",
+  "n_tokens": 94,
+  "forwards": 27,
+  "wall_s": 1.571419171999878
+ },
+ {
+  "prompt": "List the planets of the solar system in order from the sun and give one fact about each.",
+  "text": "1. Mercury - The closest planet to the Sun.\n2. Venus - Known for the greenhouse effect due to its thick carbon dioxide atmosphere.\n3. Earth - The only planet in our solar system known to support life.\n4. Mars - Known as the Red Planet due to its iron soil.\n5. Jupiter - The largest planet, with hundreds of moons.\n6. Saturn - Famous for its intricate ring system.\n7. Uranus - Known for its unusual orientation compared to other planets.\n8. Neptune - Known for its deep blue color, likely caused by water ice and strong winds.",
+  "n_tokens": 118,
+  "forwards": 31,
+  "wall_s": 1.8231604159991548
+ }
+]

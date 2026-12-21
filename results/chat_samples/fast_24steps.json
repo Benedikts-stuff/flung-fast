@@ -1,0 +1,114 @@
+[
+ {
+  "prompt": "Explain to a ten-year-old why the sky is blue.",
+  "text": "The sky is blue because the air is full of tiny particles called oxygen molecules. When sunlight hits these particles, it bounces around in different directions, but blue light gets scattered more than other colors. That's why the sky looks blue!",
+  "n_tokens": 48,
+  "forwards": 22,
+  "wall_s": 1.0416396469991014
+ },
+ {
+  "prompt": "Write a polite email to my landlord asking to fix a leaking kitchen tap. Keep it under 120 words.",
+  "text": "Dear [Landlord's Name],\n\nI hope you are doing well. I am writing to kindly request the repair of the leaking kitchen tap in my apartment. It is causing inconvenience and unnecessary water waste. Could you please address this at your earliest convenience?\n\nThank you for your prompt attention.\n\nBest regards,\n[Your Name]",
+  "n_tokens": 64,
+  "forwards": 19,
+  "wall_s": 0.6799803659996542
+ },
+ {
+  "prompt": "Give me five practical tips for preparing for a job interview, as a numbered list.",
+  "text": "1. Research the company and position thoroughly to understand their culture, values, and recent projects.\n2. Practice answering common interview questions with a friend or family member to improve your confidence.\n3. Update your resume and cover letter to highlight relevant skills and experiences.\n4. Dress professionally for the interview and arrive on time to show respect for the company.\n5. Prepare a list of questions to ask the interviewer to demonstrate your interest in the role.",
+  "n_tokens": 89,
+  "forwards": 22,
+  "wall_s": 0.7807693620015925
+ },
+ {
+  "prompt": "Summarize the causes of the First World War in one paragraph.",
+  "text": "The First World War was caused by a complex web of factors, including alliances, national rivalries, imperialism, militarism, and political tensions, culminating in the assassination of Archduke Franz Ferdinand by Austria-Hungary, which triggered a chain reaction of diplomatic and military actions leading to global conflict in 1914.",
+  "n_tokens": 67,
+  "forwards": 20,
+  "wall_s": 0.7113568019995
+ },
+ {
+  "prompt": "Write a short story (about 150 words) about a lighthouse keeper who finds a message in a bottle.",
+  "text": "The lighthouse keeper, Jack, had spent years watching the waves against the rocky shore. The sea had been a constant companion, but sometimes, it had threatened to swallow the life out of the horizon. One stormy evening, he spotted a small glass bottle on the beach, its glass surface worn smooth by the waves. As he picked it up, he discovered a faded message on the inside: \"Dear Keeper, Come if you have me. The path leads you to the secrets of the deep. The key lies in the heart of the storm.\" Jack's heart raced with curiosity. The message felt like a calling. He opened the bottle, and for the first time in years, he felt a sense of purpose. He set out into the night, determined to uncover the secrets hidden within the bottle. The journey was fraught with danger, but Jack knew that the sea would guide him. He navigated the turbulent waters, and in the end, he found the key that led him to the secrets of the deep, and the meaning of his life.",
+  "n_tokens": 212,
+  "forwards": 48,
+  "wall_s": 1.7268869159997848
+ },
+ {
+  "prompt": "What are the main differences between TCP and UDP? Answer in a small table and two sentences.",
+  "text": "| Feature | TCP | UDP |\n|--------|-----|-----|\n| Connection Control | Yes | No |\n| Reliability | High | Low |\n| Speed | Moderate | Fast |\n| Use Case | Reliable data transmission | Fast, unreliable data transfer |\n\nTCP provides more reliable data transmission due to its connection control, while UDP is faster but less reliable, prioritizing speed over guaranteed delivery.",
+  "n_tokens": 78,
+  "forwards": 24,
+  "wall_s": 0.8550643549970118
+ },
+ {
+  "prompt": "I have eggs, spinach, feta and bread. Suggest a quick dinner and describe the steps.",
+  "text": "Sure! Here's a quick dinner using eggs, spinach, feta, and bread:\n\n1. Toast a slice of bread in the oven until golden.\n2. In a separate pan, scramble the eggs over medium heat.\n3. Add the spinach to the pan and cook until it's wilted.\n4. Add the feta to the pan and crumble over the eggs.\n5. Serve the eggs with the spinach and feta on the bread.\n6. Enjoy your quick dinner!",
+  "n_tokens": 99,
+  "forwards": 24,
+  "wall_s": 0.8521932650000963
+ },
+ {
+  "prompt": "Translate into German and then into French: 'The meeting has been moved to Thursday at 3 pm.'",
+  "text": "German: Die Sitzung wurde Donnerstag um 15 Uhr umgestagen.  \nFrench: La réunion a été déérée au jeudi à 15 heures.",
+  "n_tokens": 39,
+  "forwards": 13,
+  "wall_s": 0.4717067160017905
+ },
+ {
+  "prompt": "Explain what overfitting is in machine learning and name three ways to reduce it.",
+  "text": "Overfitting in machine learning occurs when a model learns the training data too well, including the noise, outliers, and intricate details. This results in high performance on the training data but poorly on new, unseen data, leading to poor generalization performance. \n\nHere are three ways to reduce overfitting:\n\n1. **Regularization Techniques**: Apply techniques such as L1 (Lasso) or L2 (Ridge) to the loss function to penalize large model coefficients, preventing the model from capturing complex patterns.\n\n2. **More Data**: Use more data to reduce noise in the model, or use techniques like cross-validation to evaluate the model's performance on unseen data.\n\n3. **Model Simplification**: Simplify the model by reducing the number of features or using simpler algorithms that are less prone to overfitting.",
+  "n_tokens": 167,
+  "forwards": 36,
+  "wall_s": 1.3043625760001305
+ },
+ {
+  "prompt": "Write a haiku about autumn rain, then explain its imagery in two sentences.",
+  "text": "Leaves whisper in the rain\nRain paints earth in gold\nAutumn breathes slow\n\nThe haiku captures the quiet beauty of autumn as leaves whisper in the rain, while rain paints the earth in warm gold, creating a sense of stillness and transition.",
+  "n_tokens": 53,
+  "forwards": 24,
+  "wall_s": 0.8551487549993908
+ },
+ {
+  "prompt": "Compare renting and buying a home: give three advantages of each.",
+  "text": "**Renting:**\n1. **Flexibility:** Renting allows you to move easily if you change your job or personal circumstances without a long-term commitment.\n2. **Lower Initial Cost:** Initial rent payments are generally lower than the down payment for a home.\n3. **Maintenance and Repair:** The landlord typically handles maintenance and repairs, freeing the tenant from these responsibilities.\n\n**Buying a Home:**\n1. **Ownership:** Owning a home gives you ownership of the property, providing a sense of security.\n2. **Customization:** You can customize your home to your liking, making it unique and your space.\n3. **Value Appreciation:** Over time, the value of your home can increase, potentially leading to financial gains.",
+  "n_tokens": 149,
+  "forwards": 39,
+  "wall_s": 1.4173386619986559
+ },
+ {
+  "prompt": "Describe how photosynthesis works, step by step, for a high-school student.",
+  "text": "Sure! Photosynthesis is the process by which plants convert light energy into chemical energy, which they then use for their growth. Here's a step-by-step explanation of how it works:\n\n1. **Light Absorption**: Plants have special green cells called chloroplasts, which contain a pigment called chlorophyll. This absorbs sunlight, particularly blue and green wavelengths.\n\n2. **Water Splitting**: The chlorophyll captures the sunlight and hits water molecules in the plant. This energy transfer causes the water to split into oxygen gas (O₂) and electrons.\n\n3. **Oxygen Release**: Oxygen is released as a byproduct of the water splitting process. This is what helps plants breathe.\n\n4. **Electron Transport**: The electrons released from the water splitting travel through a series of membranes in the chloroplasts.\n\n5. **Energy Conversion**: As the electrons travel, they gain energy. This energy is used to create a burst of chemical energy called ATP and to form another molecule called NADPH (adenosine polyphosphate).\n\n6. **Carbon Fixation**: ATP and NADPH are used in the Calvin cycle. Here, these molecules combine with carbon dioxide (CO₂) from the air to form sugar (glucose).\n\n7. **Sugar Production**: The glucose produced is used by the plant for energy, growth, and various other processes.\n\nIn summary, photosynthesis uses sunlight, water, and carbon dioxide to produce sugar and oxygen, which are essential for plant life.",
+  "n_tokens": 302,
+  "forwards": 66,
+  "wall_s": 2.395012511002278
+ },
+ {
+  "prompt": "Rewrite this sentence to sound more formal: 'Hey, can you send me that report asap? Thanks a lot!'",
+  "text": "Could you please send the report as soon as possible? Thank you for your assistance.",
+  "n_tokens": 17,
+  "forwards": 9,
+  "wall_s": 0.33390980300100637
+ },
+ {
+  "prompt": "What should I consider when choosing a programming language for a new web backend?",
+  "text": "When choosing a programming language for a new web backend, several factors should be considered to ensure the performance, scalability, and compatibility of your application. Here are some key considerations:\n\n1. **Performance and Scalability:**\n   - Consider the language's performance in terms of raw speed, especially if you need to handle large datasets quickly.\n   - Evaluate how the language handles concurrent processing and whether it can scale to handle increased traffic efficiently.\n\n2. **Ecosystem and Community of Support:**\n   - Look into the size and quality of the ecosystem, including available libraries, frameworks, and documentation.\n   - A vibrant and active community can significantly speed up development and troubleshooting.\n\n3. **Security Features:**\n   - Assess the language's security features and best practices.\n   - Consider how it protects against common vulnerabilities like SQL injection and XSS attacks.\n\n4. **Integration and Compatibility:**\n   - Check how well the language integrates with your existing systems and databases.\n   - Ensure compatibility with other technologies you may be using.\n\n5. **Learning Curve and Maintenance:**\n   - Evaluate the learning curve for both you and your team.\n   - Consider the ease of maintenance, including updates and improvements over time.\n\n6. **Cost and Licensing:**\n   - Assess the costs associated with using the language, including licensing fees and development expenses.\n\n7. **Project Requirements and Goals:**\n   - Ensure the language aligns with your project's requirements and goals.\n   - Consider the specific features you need to implement.\n\n8. **Future-Proofing Potential:**\n   - Think about the language's ability to handle future technologies and industry trends.\n   - Consider whether it will remain relevant and supported over time.\n\nBy weighing these factors, you can choose a programming language that best meets the needs of your web backend project.",
+  "n_tokens": 363,
+  "forwards": 70,
+  "wall_s": 2.5318076479998126
+ },
+ {
+  "prompt": "Write a product description for a reusable stainless-steel water bottle in about 80 words.",
+  "text": "Introducing our durable stainless-steel water bottle, designed for sustainable hydration on the go. Made from high-quality stainless steel, it resists rust, corrosion, and keeps your water hot for hours. The wide-mouth design allows for juice, tea, or water, while the leak-proof seal ensures no spills. Easy to clean and dishwasher-safe, it's the perfect choice for eco-conscious individuals. Stay hydrated and reduce waste with our reliable water bottle.",
+  "n_tokens": 90,
+  "forwards": 23,
+  "wall_s": 0.8177305200006231
+ },
+ {
+  "prompt": "List the planets of the solar system in order from the sun and give one fact about each.",
+  "text": "1. Mercury - The closest planet to the Sun and the smallest.\n2. Venus - Known for its thick greenhouse effect, very high temperatures, and toxic rain.\n3. Earth - The only planet to support life and home to human civilization.\n4. Mars - Known for its reddish appearance due to iron oxide and evidence of ancient liquid water.\n5. Jupiter - The largest planet in the solar system.\n6. Saturn - Famous for its stunning ring system made up of ice and dust.\n7. Uranus - Rotates on its side with axes nearly perpendicular to one another.\n8. Neptune - A cold planet with a deep, blue blue and and strong winds.",
+  "n_tokens": 135,
+  "forwards": 39,
+  "wall_s": 1.41075135400024
+ }
+]
