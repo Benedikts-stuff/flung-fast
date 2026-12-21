@@ -1,9 +1,22 @@
-# flung-fast
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
+    <img src=".github/assets/banner-light.svg" alt="flung-fast: 2x faster sampling for FLUNG-8B, without training" width="100%">
+  </picture>
+</p>
 
-[![Model on Hugging Face](https://huggingface.co/datasets/huggingface/badges/resolve/main/model-on-hf-md.svg)](https://huggingface.co/BNENGL/flung-8b-fast)
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/PyTorch-2.5%2B-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch 2.5+">
+  <img src="https://img.shields.io/badge/CUDA-RTX%203090%2024%20GB-76B900?style=flat-square&logo=nvidia&logoColor=white" alt="CUDA RTX 3090 24 GB">
+  <a href="https://huggingface.co/BNENGL/flung-8b-fast"><img src="https://img.shields.io/badge/Hugging%20Face-flung--8b--fast-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Model on Hugging Face"></a>
+</p>
 
-Faster sampling for Black Forest Labs' [FLUNG-8B](https://huggingface.co/black-forest-labs/flung-8b) language flow model.
-**2.1× without training, 2.7× with a 15-minute LoRA**, with no statistically significant accuracy change on 934 held-out problems.
+<p align="center"><b>2.1× faster without training, 2.7× with a 15-minute LoRA, at the same accuracy.</b></p>
+
+A faster sampler for Black Forest Labs' [FLUNG-8B](https://huggingface.co/black-forest-labs/flung-8b) language flow
+model, plus an optional step-distilled adapter. Measured against BFL's own sampler on 934 held-out problems, with no
+statistically significant accuracy change.
 
 ![Accuracy against speedup on GSM8K, MATH-500 and HumanEval](assets/fig1_speed_vs_accuracy.png)
 

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="t d">
+  <title id="t">flung-fast</title>
+  <desc id="d">2x faster sampling for FLUNG-8B, without training</desc>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0.35">
+      <stop offset="0.45" stop-color="#4FB37A" stop-opacity="0"/>
+      <stop offset="1" stop-color="#4FB37A" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="1278" height="318" rx="24" fill="#0D1117" stroke="#30363D" stroke-width="2"/>
+  <rect x="1" y="1" width="1278" height="318" rx="24" fill="url(#g)"/>
+  <rect x="72" y="63.0" width="8" height="178.0" rx="4" fill="#4FB37A"/>
+  <text x="104" y="118.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="64" font-weight="700" letter-spacing="-1" fill="#F0F6FC">flung-fast</text>
+  <text x="104" y="172.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="30" font-weight="400" fill="#9DA7B3">2× faster sampling for FLUNG-8B, without training</text>
+  <rect x="104.0" y="205.0" width="122.9" height="36" rx="18" fill="#4FB37A" fill-opacity="0.2"/>
+  <text x="165.4" y="229.8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="500" fill="#8FD5AC" text-anchor="middle">FLUNG-8B</text>
+  <rect x="236.9" y="205.0" width="180.1" height="36" rx="18" fill="#4FB37A" fill-opacity="0.2"/>
+  <text x="326.9" y="229.8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="500" fill="#8FD5AC" text-anchor="middle">Flow matching</text>
+  <rect x="427.0" y="205.0" width="225.8" height="36" rx="18" fill="#4FB37A" fill-opacity="0.2"/>
+  <text x="539.9" y="229.8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="500" fill="#8FD5AC" text-anchor="middle">Step distillation</text>
+  <rect x="662.8" y="205.0" width="122.9" height="36" rx="18" fill="#4FB37A" fill-opacity="0.2"/>
+  <text x="724.2" y="229.8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="500" fill="#8FD5AC" text-anchor="middle">RTX 3090</text>
+  <rect x="795.7" y="205.0" width="111.5" height="36" rx="18" fill="#4FB37A" fill-opacity="0.2"/>
+  <text x="851.4" y="229.8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="500" fill="#8FD5AC" text-anchor="middle">PyTorch</text>
+  <g aria-hidden="true">
+    <circle cx="980" cy="80" r="2.6" fill="#30363D"/>
+    <circle cx="1020" cy="80" r="2.6" fill="#30363D"/>
+    <circle cx="1060" cy="80" r="2.6" fill="#30363D"/>
+    <circle cx="1100" cy="80" r="2.6" fill="#30363D"/>
+    <circle cx="1140" cy="80" r="2.6" fill="#30363D"/>
+    <circle cx="1180" cy="80" r="2.6" fill="#30363D"/>
+    <circle cx="1220" cy="80" r="2.6" fill="#30363D"/>
+    <circle cx="980" cy="120" r="2.6" fill="#30363D"/>
+    <circle cx="1020" cy="120" r="2.6" fill="#30363D"/>
+    <circle cx="1060" cy="120" r="2.6" fill="#30363D"/>
+    <circle cx="1100" cy="120" r="2.6" fill="#30363D"/>
+    <circle cx="1140" cy="120" r="2.6" fill="#30363D"/>
+    <circle cx="1180" cy="120" r="2.6" fill="#30363D"/>
+    <circle cx="1220" cy="120" r="2.6" fill="#30363D"/>
+    <circle cx="980" cy="160" r="2.6" fill="#30363D"/>
+    <circle cx="1020" cy="160" r="2.6" fill="#30363D"/>
+    <circle cx="1060" cy="160" r="2.6" fill="#30363D"/>
+    <circle cx="1100" cy="160" r="2.6" fill="#30363D"/>
+    <circle cx="1140" cy="160" r="2.6" fill="#30363D"/>
+    <circle cx="1180" cy="160" r="2.6" fill="#30363D"/>
+    <circle cx="1220" cy="160" r="2.6" fill="#30363D"/>
+    <circle cx="980" cy="200" r="2.6" fill="#30363D"/>
+    <circle cx="1020" cy="200" r="2.6" fill="#30363D"/>
+    <circle cx="1060" cy="200" r="2.6" fill="#30363D"/>
+    <circle cx="1100" cy="200" r="2.6" fill="#30363D"/>
+    <circle cx="1140" cy="200" r="2.6" fill="#30363D"/>
+    <circle cx="1180" cy="200" r="2.6" fill="#30363D"/>
+    <circle cx="1220" cy="200" r="2.6" fill="#30363D"/>
+    <circle cx="980" cy="240" r="2.6" fill="#30363D"/>
+    <circle cx="1020" cy="240" r="2.6" fill="#30363D"/>
+    <circle cx="1060" cy="240" r="2.6" fill="#30363D"/>
+    <circle cx="1100" cy="240" r="2.6" fill="#30363D"/>
+    <circle cx="1140" cy="240" r="2.6" fill="#30363D"/>
+    <circle cx="1180" cy="240" r="2.6" fill="#30363D"/>
+    <circle cx="1220" cy="240" r="2.6" fill="#30363D"/>
+    <path d="M1020 160 L1200 160" fill="none" stroke="#4FB37A" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
+    <path d="M1015.9 183.0 L1015.9 174.7 L997.9 174.7 L1010.8 160.0 L1002.5 160.0 L1014.0 148.0 L1007.6 148.0 L1020.0 137.0 L1032.4 148.0 L1026.0 148.0 L1037.5 160.0 L1029.2 160.0 L1042.1 174.7 L1024.1 174.7 L1024.1 183.0 Z" fill="#9FC2AB" stroke="#0D1117" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="1140" cy="160" r="8" fill="#4FB37A" stroke="#0D1117" stroke-width="3"/>
+    <circle cx="1200" cy="160" r="8" fill="#4FB37A" stroke="#0D1117" stroke-width="3"/>
+    <text x="1020" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="17" fill="#9DA7B3" text-anchor="middle">1×</text>
+    <text x="1140" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="17" fill="#9DA7B3" text-anchor="middle">2.1×</text>
+    <text x="1200" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="17" fill="#9DA7B3" text-anchor="middle">2.7×</text>
+  </g>
+</svg>
