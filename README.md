@@ -1,5 +1,7 @@
 # flung-fast
 
+[![Model on Hugging Face](https://huggingface.co/datasets/huggingface/badges/resolve/main/model-on-hf-md.svg)](https://huggingface.co/BNENGL/flung-8b-fast)
+
 Faster sampling for Black Forest Labs' [FLUNG-8B](https://huggingface.co/black-forest-labs/flung-8b) language flow model.
 **2.1× without training, 2.7× with a 15-minute LoRA**, with no statistically significant accuracy change on 934 held-out problems.
 
@@ -9,7 +11,7 @@ Faster sampling for Black Forest Labs' [FLUNG-8B](https://huggingface.co/black-f
 |---|---:|---:|---:|---:|---:|
 | BFL `generate_chat`, 32 steps | 68.7% | – | 35.6 | 2.10 | 1.00× |
 | **flung-fast, 24 steps** | 68.0% | −0.7 ± 1.8 | 26.9 | 1.00 | **2.10×** |
-| flung-fast + distilled LoRA (math) | 68.6% | −0.1 ± 1.8 | 20.7 | 0.79 | 2.65× |
+| flung-fast + [distilled LoRA (math)](https://huggingface.co/BNENGL/flung-8b-fast) | 68.6% | −0.1 ± 1.8 | 20.7 | 0.79 | 2.65× |
 | flung-fast + distilled LoRA (math, code, chat) | 67.2% | −1.5 ± 2.0 | 20.2 | 0.77 | 2.74× |
 
 One RTX 3090, bf16, batch 1. Δ is the paired difference in percentage points with a 95% interval; running BFL's own
@@ -36,6 +38,9 @@ prepare(model)  # once: memory fix + precomputed adaLN table
 out = generate(model, tokenizer, [{"role": "user", "content": "What is 17 + 25?"}])
 print(out["text"], out["forwards"], out["wall_s"])
 ```
+
+For the distilled weights, set `repo = "BNENGL/flung-8b-fast"`. They are on
+[Hugging Face](https://huggingface.co/BNENGL/flung-8b-fast) with the adapter merged in, plus both adapters separately.
 
 `generate` is a drop-in for the model's `generate_chat`: same denoising process, same temperature, top-p and seed
 semantics. Peak GPU memory during generation drops from 20.2 GiB to 12.5 GiB.
