@@ -13,7 +13,7 @@ from torch.utils.checkpoint import checkpoint
 
 
 class LoRALinear(nn.Module):
-    """Drop-in LoRA wrapper around a frozen nn.Linear supporting zero-VRAM reference toggling."""
+    """LoRA around a frozen nn.Linear. Setting `enabled = False` turns it back into the base layer."""
 
     def __init__(self, base: nn.Linear, rank: int = 16, alpha: float = 32.0):
         super().__init__()
@@ -48,13 +48,9 @@ def inject_lora_and_checkpointing(
     alpha: float = 32.0,
     include_mlp: bool = True,
 ) -> list[nn.Parameter]:
-    """Freezes FLUNG-8B trunk & embeddings (BFL Alg. 1), injects LoRA into all 34 blocks'
-    attention (qkv, proj) and optionally SwiGLU MLP (mlp.0, mlp.2), and wraps FlungBlock.forward
-    with non-reentrant gradient checkpointing.
-
-    NOTE: Call `precompute_and_offload_modulation(model)` BEFORE calling this function so
-    gradient checkpointing wraps the fast precomputed-modulation block forward!
-    """
+    """Freezes all weights, adds LoRA to every block's attention (qkv, proj) and optionally its MLP (mlp.0, mlp.2),
+    and wraps each block in gradient checkpointing. Call `prepare(model)` first, so the checkpointing wraps the
+    block forward that reads the precomputed modulation table."""
     for p in model.parameters():
         p.requires_grad_(False)
 
@@ -97,7 +93,7 @@ def inject_lora_and_checkpointing(
 
 @contextlib.contextmanager
 def reference_policy(model: nn.Module):
-    """Disables LoRA adapters temporarily to evaluate E_ref(y) without storing a second 18 GB model."""
+    """Temporarily switches all adapters off, so the same weights act as the frozen base model."""
     modules = [m for m in model.modules() if isinstance(m, LoRALinear)]
     prev = [m.enabled for m in modules]
     for m in modules:
@@ -110,7 +106,7 @@ def reference_policy(model: nn.Module):
 
 
 def get_lora_state_dict(model: nn.Module) -> dict[str, Tensor]:
-    """Extracts only LoRA adapter tensors (moved to CPU) for compact checkpoint saving (~23-69 MB)."""
+    """Returns only the adapter tensors, on CPU (about 125 MB at rank 16)."""
     state: dict[str, Tensor] = {}
     for name, module in model.named_modules():
         if isinstance(module, LoRALinear):
@@ -120,7 +116,7 @@ def get_lora_state_dict(model: nn.Module) -> dict[str, Tensor]:
 
 
 def load_lora_state_dict(model: nn.Module, lora_state: dict[str, Tensor]) -> int:
-    """Loads LoRA adapter weights from a saved state dict onto the active model's device."""
+    """Copies saved adapter tensors into the model's LoRA layers and returns how many were loaded."""
     loaded = 0
     for name, module in model.named_modules():
         if isinstance(module, LoRALinear):

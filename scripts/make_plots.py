@@ -50,7 +50,7 @@ plt.rcParams.update({
     "ytick.major.size": 0, "xtick.major.pad": 6, "ytick.major.pad": 6, "axes.titlesize": 11,
     "axes.titleweight": "semibold", "axes.titlecolor": INK, "axes.titlelocation": "left", "axes.titlepad": 10,
     "svg.fonttype": "path",  # self-contained SVGs: text renders the same without Inter installed
-})  # fmt: skip
+})
 
 
 def rows(file: str) -> list[dict]:
@@ -73,7 +73,7 @@ def stats(rs: list[dict], ref: list[dict], suite: str | None) -> dict:
         "only_run": d.count(1), "only_ref": d.count(-1), "speedup": wall_ref / wall, "fwd_factor": fwd_ref / fwd,
         "perfwd_factor": (wall_ref / fwd_ref) / (wall / fwd), "fwd": fwd / n, "sec": wall / n,
         "tok_s": sum(rs[i]["n_tokens"] for i in idx) / wall,
-    }  # fmt: skip
+    }
 
 
 def header(fig, title: str, subtitle: str) -> None:
@@ -111,7 +111,7 @@ def dot(ax, x, y, color, marker, size=9, z=4):
 def legend(fig, entries, y: float, ncol: int) -> None:
     handles = [Line2D([], [], color=c, markeredgecolor=SURFACE, markeredgewidth=1.5, ls="none", **marker_style(m, 8)) for _, c, m in entries]
     fig.legend(handles, [lbl for lbl, _, _ in entries], loc="upper left", bbox_to_anchor=(0.006, y), ncol=ncol,
-               frameon=False, fontsize=9, handletextpad=0.3, columnspacing=1.6)  # fmt: skip
+               frameon=False, fontsize=9, handletextpad=0.3, columnspacing=1.6)
 
 
 CAPTION = ("Held-out problems, never used for any design decision: GSM8K test[120:620], MATH-500 test[150:500], HumanEval[80:164].\n"
@@ -167,7 +167,7 @@ def fig_accuracy_delta(data, ref) -> None:
             dot(ax, s["delta"], y, color, marker, size=8)
             if suite is None:  # values only on the row the story is about
                 ax.annotate(f"{s['delta']:+.1f} pp  ±{s['ci']:.1f}", (12.4, y), ha="left", va="center", fontsize=8.5,
-                            color=INK_2, annotation_clip=False)  # fmt: skip
+                            color=INK_2, annotation_clip=False)
     ax.axvline(0, color=INK_2, lw=1.0, zorder=2)
     ax.set_yticks(yt, [f"{name}\nn = {stats(data['ref'], ref, s)['n']}" for s, name in SUITES], fontsize=9.5, color=INK)
     ax.set_ylim(len(SUITES) - 0.5, -0.5)
@@ -189,7 +189,7 @@ def fig_speedup_sources(data, ref) -> None:
     fig.legend([Patch(color=FACTOR_COLORS["per_fwd"]), Patch(color=FACTOR_COLORS["fwd"])],
                ["Faster forward pass: precomputed adaLN table, top-k clean estimate",
                 "Fewer forward passes: 24 steps, stop after 2 stable steps, distillation"],
-               loc="upper left", bbox_to_anchor=(0.006, 0.79), ncol=2, frameon=False, fontsize=9, handlelength=1.2)  # fmt: skip
+               loc="upper left", bbox_to_anchor=(0.006, 0.79), ncol=2, frameon=False, fontsize=9, handlelength=1.2)
     gap = 0.0016  # ~2px surface gap between the two segments, in log10 units
     runs = RUNS[1:]
     for y, (key, _, label, color, marker) in enumerate(runs):
@@ -199,7 +199,7 @@ def fig_speedup_sources(data, ref) -> None:
             ax.barh(y, width - gap, left=left + (gap if left else 0), height=0.42, color=FACTOR_COLORS[fkey], lw=0, zorder=3)
             txt = "#ffffff" if fkey == "per_fwd" else INK  # in-fill label: white on violet, near-black on yellow
             ax.text(left + width / 2, y, f"{val:.2f}×", ha="center", va="center", fontsize=9, color=txt,
-                    fontweight="semibold", zorder=4)  # fmt: skip
+                    fontweight="semibold", zorder=4)
         ax.text(a + b + 0.008, y, f"{s['speedup']:.2f}× total", ha="left", va="center", fontsize=9.5, fontweight="semibold")
     ax.set_yticks(range(len(runs)), [lbl.replace(" · ", "\n", 1) for _, _, lbl, _, _ in runs], fontsize=9.5, color=INK)
     ax.set_ylim(len(runs) - 0.5, -0.5)
@@ -216,7 +216,7 @@ def fig_speedup_sources(data, ref) -> None:
 
 def summary_table(data, ref) -> None:
     lines = ["| Sampler | Benchmark | n | Accuracy | Δ vs BFL (pp, 95% CI) | only run / only BFL correct | Forwards / problem | Seconds / problem | Tokens / s | Speedup |",
-             "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"]  # fmt: skip
+             "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for key, _, label, _, _ in RUNS + [RERUN]:
         for suite, name in SUITES:
             s = stats(data[key], ref, suite)

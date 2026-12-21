@@ -180,14 +180,14 @@ def check_humaneval_solution(reply: str, item: dict[str, Any], timeout_s: float 
 def benchmark_items(
     *, gsm8k: tuple[int, int] = (120, 500), math500: tuple[int, int] = (150, 350), humaneval: tuple[int, int] = (80, 84),
     seed: int = 1973,
-) -> list[dict[str, Any]]:  # fmt: skip
+) -> list[dict[str, Any]]:
     """(start, count) slices of GSM8K test, MATH-500 and HumanEval. Each item: suite, id, prompt, seed, grade(text).
     The defaults are the held-out split behind every number in the README."""
     items: list[dict[str, Any]] = []
 
     def math_item(suite: str, iid: str, question: str, answer: str, s: int) -> dict[str, Any]:
         return {"suite": suite, "id": iid, "prompt": question + SYSTEM_PROMPT_SUFFIX, "seed": s,
-                "grade": lambda text: grade_math_answer(text, answer)}  # fmt: skip
+                "grade": lambda text: grade_math_answer(text, answer)}
 
     start, n = gsm8k
     if n:
@@ -203,7 +203,7 @@ def benchmark_items(
             task = {"prompt_raw": row["prompt"], "test": row["test"], "entry_point": row["entry_point"]}
             items.append({"suite": "humaneval", "id": row["task_id"], "seed": seed + 1000 + i,
                           "prompt": f"{CODE_PROMPT}```python\n{row['prompt']}```",
-                          "grade": lambda text, task=task: check_humaneval_solution(text, task)})  # fmt: skip
+                          "grade": lambda text, task=task: check_humaneval_solution(text, task)})
     return items
 
 
@@ -220,7 +220,7 @@ def math_train_prompts(seed: int) -> list[str]:
     rng.shuffle(gsm)
     hendrycks = [row["problem"].strip() + SYSTEM_PROMPT_SUFFIX
                  for row in load_dataset("DigitalLearningGmbH/MATH-lighteval", "default", split="train")
-                 if extract_boxed_contents(row["solution"])]  # fmt: skip
+                 if extract_boxed_contents(row["solution"])]
     rng.shuffle(hendrycks)
     out = []
     for i in range(max(len(gsm), len(hendrycks))):
@@ -241,7 +241,7 @@ def distill_prompts(mix: str, seed: int) -> list[tuple[str, str]]:
         for i, row in enumerate(load_dataset("google-research-datasets/mbpp", "sanitized", split=split)):
             desc, sig = str(row["prompt"]).strip(), re.search(r"^(def\s+[A-Za-z_]\w*\s*\([^)]*\)\s*:)", str(row["code"]), re.M)
             code.append(f'{CODE_PROMPT}```python\n{sig.group(1)}\n    """{desc}"""\n```' if sig and i % 2 == 0
-                        else f"{desc}\nReturn clean, self-contained Python code inside a ```python``` block.")  # fmt: skip
+                        else f"{desc}\nReturn clean, self-contained Python code inside a ```python``` block.")
     rng.shuffle(code)
     chat = []
     for row in load_dataset("HuggingFaceH4/no_robots", split="train"):

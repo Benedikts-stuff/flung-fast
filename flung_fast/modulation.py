@@ -35,10 +35,9 @@ def precompute_and_offload_modulation(
     step_grids: tuple[int, ...] = (16, 32, 64),
     max_cache_entries: int = 512,
 ) -> dict[str, Any]:
-    """Precomputes all 34 blocks' (shift1, scale1, gate1, shift2, scale2, gate2) vectors
-    on the fixed denoising step grids + t=0, caches them in BF16 on GPU, and offloads the
-    2.62B frozen adaLN parameters (mod1, mod2, time_embed, ref_time_embed = 4.93 GiB) to CPU.
-    """
+    """Precomputes every block's (shift1, scale1, gate1, shift2, scale2, gate2) vectors for the given step grids
+    and t = 0, caches them in bf16 on the GPU, and moves the frozen modulation modules (mod1, mod2, time_embed,
+    ref_time_embed; 2.6B parameters) to CPU."""
     if getattr(model, "_adaln_offloaded", False):
         return model._adaln_offload_stats
 
@@ -85,7 +84,7 @@ def precompute_and_offload_modulation(
                 device=gpu_device, dtype=torch.bfloat16
             )  # [34, 6, 1, 1, D]
 
-    # Pre-warm GPU cache while weights are still on GPU (fast!)
+    # Fill the table while the modulation weights are still on the GPU
     for s_k, tr_k in sorted(pairs):
         mod_cache[(s_k, tr_k)] = _compute_table_entry_on_current_dev(
             s_k, tr_k, gpu_device
@@ -109,7 +108,7 @@ def precompute_and_offload_modulation(
     def _get_block_mods(
         t: Tensor, t_ref: Tensor | None
     ) -> list[tuple[Tensor, Tensor, Tensor, Tensor, Tensor, Tensor]]:
-        # Fast scalar path (all tokens in block share same timestep, true for prefill, sampling & Eq. 27 GRPO!)
+        # Fast path: one (t, t_ref) for all tokens, which holds for prefill, sampling and distillation
         t_flat = t.detach().reshape(-1)
         is_uniform_t = (
             t_flat.numel() == 1 or float((t_flat.max() - t_flat.min()).item()) == 0.0
@@ -155,7 +154,7 @@ def precompute_and_offload_modulation(
                 for i in range(n_blocks)
             ]
 
-        # General heterogeneous per-token t fallback on CPU -> GPU
+        # Per-token t (not used by the sampler): compute on CPU, then move to the GPU
         t_cpu = t.detach().to("cpu", dtype=torch.float32)
         tr_cpu = (
             t_ref.detach().to("cpu", dtype=torch.float32) if t_ref is not None else None
@@ -179,7 +178,7 @@ def precompute_and_offload_modulation(
                 )
         return out_list
 
-    # Patch each block to accept precomputed 6-tuple in `c` when provided!
+    # Blocks accept the precomputed 6-tuple in place of the conditioning vector `c`
     for blk in model.blocks:
 
         def _make_fast_block_fwd(b):

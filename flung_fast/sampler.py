@@ -184,7 +184,7 @@ def generate(
                 logits, _, r = model(
                     x, t, self_cond=hint if model.self_conditioning else None, position_ids=positions,
                     decode_caches=caches, t_ref=t_next, return_flow=True,
-                )  # fmt: skip
+                )
                 forwards += 1
                 ids = logits.argmax(dim=-1)
                 if prev_ids is not None:

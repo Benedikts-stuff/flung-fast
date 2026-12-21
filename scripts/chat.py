@@ -34,7 +34,7 @@ def main() -> None:
     if args.adapter:
         load_adapter(model, args.adapter)
     out = generate(model, tok, [{"role": "user", "content": args.prompt}], steps=args.steps, stable_stop=args.stable_stop,
-                   max_new_tokens=args.max_new_tokens, seed=args.seed)  # fmt: skip
+                   max_new_tokens=args.max_new_tokens, seed=args.seed)
     print(out["text"])
     print(f"\n{out['n_tokens']} tokens · {out['forwards']} forward passes · {out['wall_s']:.2f} s", file=sys.stderr)
 

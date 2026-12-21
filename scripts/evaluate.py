@@ -58,14 +58,14 @@ def main() -> None:
             torch.cuda.synchronize()
             n_blocks = min(args.max_new_tokens // BLOCK_SIZE, -(-(o["n_tokens"] + 1) // BLOCK_SIZE))  # generate_chat reports NFE per block only
             out = {"text": o["text"], "n_tokens": o["n_tokens"], "n_blocks": n_blocks,
-                   "forwards": round(o["nfe_per_block"] * n_blocks), "wall_s": time.perf_counter() - t0}  # fmt: skip
+                   "forwards": round(o["nfe_per_block"] * n_blocks), "wall_s": time.perf_counter() - t0}
         else:
             out = generate(model, tok, msgs, steps=args.steps, stable_stop=args.stable_stop, max_new_tokens=args.max_new_tokens, seed=it["seed"])
         rows.append({"suite": it["suite"], "id": it["id"], "ok": bool(it["grade"](out["text"])), "n_tokens": out["n_tokens"],
-                     "n_blocks": out["n_blocks"], "forwards": out["forwards"], "wall_s": round(out["wall_s"], 3)})  # fmt: skip
+                     "n_blocks": out["n_blocks"], "forwards": out["forwards"], "wall_s": round(out["wall_s"], 3)})
         if n % 50 == 0 or n == len(items):
             print(f"{n}/{len(items)}  accuracy {100 * sum(r['ok'] for r in rows) / n:.1f}%  "
-                  f"{sum(r['forwards'] for r in rows) / n:.1f} forwards  {sum(r['wall_s'] for r in rows) / n:.2f} s/problem", flush=True)  # fmt: skip
+                  f"{sum(r['forwards'] for r in rows) / n:.1f} forwards  {sum(r['wall_s'] for r in rows) / n:.2f} s/problem", flush=True)
 
     settings = {k: v for k, v in vars(args).items() if k != "out"}
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)

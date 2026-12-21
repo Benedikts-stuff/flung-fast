@@ -28,7 +28,7 @@ from flung_fast.data import distill_prompts  # noqa: E402
 from flung_fast.lora import get_lora_state_dict, inject_lora_and_checkpointing, reference_policy  # noqa: E402
 from flung_fast.sampler import (  # noqa: E402
     BLOCK_SIZE, END_OF_TURN, clean_estimate, draw_noise, prefill, render_prompt, run_clean, sde_backtrack, time_grid,
-)  # fmt: skip
+)
 
 
 @torch.no_grad()
@@ -152,15 +152,15 @@ def main() -> None:
             del starts, targets
 
             rec = {"step": step, "source": source, "lr": lr, "kl": round(kl, 4), "agree": round(sum(agree) / len(agree), 4),
-                   "agree_per_jump": [round(a, 3) for a in agree], "grad_norm": round(grad_norm, 3), "block": b}  # fmt: skip
+                   "agree_per_jump": [round(a, 3) for a in agree], "grad_norm": round(grad_norm, 3), "block": b}
             with open(out / "metrics.jsonl", "a") as f:
                 f.write(json.dumps(rec) + "\n")
             if step % 10 == 0:
                 print(f"step {step}/{args.max_steps}  kl {kl:.3f}  agreement {100 * rec['agree']:.1f}%  "
-                      f"{(time.perf_counter() - t0) / step:.1f} s/step", flush=True)  # fmt: skip
+                      f"{(time.perf_counter() - t0) / step:.1f} s/step", flush=True)
             if step % args.save_every == 0 or step == args.max_steps:
                 torch.save({"step": step, "lora_config": model._lora_config, "lora_state_dict": get_lora_state_dict(model),
-                            "args": vars(args)}, out / "adapter.pt")  # fmt: skip
+                            "args": vars(args)}, out / "adapter.pt")
             if step >= args.max_steps or bool((ids == end_id).any()):
                 break
             with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
